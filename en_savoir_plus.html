@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon  site</title>
+    <style>
+        body {
+            margin: 0;
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            -webkit-overflow-scrolling: smooth;
+        }
+        h1 {
+            text-decoration: underline;
+            font-size: 35px;
+        }
+
+        h2{
+            font-size: 28px;
+        }
+
+        p{
+            font-size: 18px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        butoon{
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        nav{
+            background-color: aqua;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+        }
+        nav a{
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 0 20px;
+        }
+        nav a:hover{
+            text-decoration: underline;
+        }
+        /*chaque section */
+
+        section {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+
+        .competence{
+            background-color: #f0f0f0;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        button{
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+
+   <body>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">A propos</a>
+            <a href="#competences">Competences</a>
+            <a href="#contact">contact</a>
+        </nav>
+
+        <section id="accueil">
+            <h3>Je suis <strong>YMELE CABREL</strong></h3>
+            <h1>SALUT!</h1>
+            <p>Bienvenu sur mon portfolio. Appuie sur les menus en haut pour decouvrir qui je suis.  </p><br>
+            <p>tu sera surpris par mes talent!!</p>
+        </section>
+            <hr style="width: 80%;">
+        <section id="apropos">
+            <p>Je suis YMELE CABREL plus connu sur le nom de CABREL MAX, je suis eleve etudiant a l'IUT de Bandjoun au Cameroun</p><br>
+            <p>Je fait le cycle DUT genie informatique 2 plus precisement le <strong>GENIE LOGICIEL!</strong> </p>
+        </section>
+        <hr style="width: 80%;">
+
+        <section id="competences">
+            <h1>MES COMPETENCES</h1>
+            <p>Je suis un eleve multi competences, je maitrise tellement que je ne pourrai pas tout citer.</p><br>
+            <p>pour le dveloppement je maitrise les langages suivants:</p><br>
+            <div>
+                <span class="competences">HTML,</span>
+                <span class="competences">CSS,</span>
+                <span class="competences">JAVASCRIPT,</span>
+                <span class="competences">PHP,</span>
+                <span class="competences">JAVA,</span>
+                <span class="competences">et le C</span>
+
+            </div>
+            <p>Je possede egalement des aptitudes remarquable sur les disciplines comme:</p>
+            <div>
+                <span class="competences">Analyse mathematique,</span>
+                <span class="competences">Algebre lineaire,</span>
+                <span class="competences">Le reseaux,</span>
+                <span class="competences">L'internet des objet (IOT),</span>
+                <span class="competences">L'Anglais</span>
+            </div>
+            <p>Eh oui je suis parfaitemnet <strong>bilingue</strong></p>
+                <p> et j'apprend encore le developpement WEB pour etre encore plus competent dans ce domaine</p>
+
+        </section>
+        <hr style="width: 80%;">
+
+        <section id="contact">
+            <p>
+                Tu veux  me contacter?<br><br>
+                <b>Email:</b> cabrelmax3.0@gmail.com<br>
+                <b>Telephone:</b> +237 672 19 20 43<br>
+                <b>Ville:</b> Bafoussam, Cameroun
+            </p>
+            <a class="button" href="mon_site.html">retour a l'accueil</a>
+
+        </section>
+
+        <script>
+             const liens = document.querySelectorAll("nav a")
+             const section = document.querySelectorAll("section")
+
+             liens.forEach(function(lien){
+                lien.addEventListener("click", function(e){
+                    e.preventDefault();
+                    const id = lien.getAttribute("href")
+                    document.querySelector(id).scrollIntoView({
+                        behavior: "smooth"
+                    })
+
+                })
+             })
+
+             windows.addEventListener("scroll", function(){
+                sections.forEach(function(section){
+                    const haut = section.getBoundingClientRect().top;
+                    if(haut >= 0 && haut < 300){
+                        liens.forEach(function(l){
+                            l.classList.remove("active")
+                        })
+                        const bonlien = document.querySelector('a[href="#' + section.id + '"]')
+                        if(bonlien){
+                            bonlien.classList.add("active")
+                        }
+                    }
+                })
+             })
+             console.log("bienvenu sur le site YMELE CABREL !")
+        </script>
+       
+
+
+
+</body>
+</html>
